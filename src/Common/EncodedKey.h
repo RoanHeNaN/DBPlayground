@@ -24,13 +24,13 @@
 namespace dbplay {
 
 struct EncodedKey {
-  char bytes[kKeyLen];
+    char bytes[kKeyLen];
 
-  // The only two operators the tree/pages require of a key (see the page code:
-  // binary search uses `<`, exact match uses `==`). memcmp gives value order
-  // because the encoding is order-preserving.
-  bool operator<(const EncodedKey &o) const { return std::memcmp(bytes, o.bytes, kKeyLen) < 0; }
-  bool operator==(const EncodedKey &o) const { return std::memcmp(bytes, o.bytes, kKeyLen) == 0; }
+    // The only two operators the tree/pages require of a key (see the page code:
+    // binary search uses `<`, exact match uses `==`). memcmp gives value order
+    // because the encoding is order-preserving.
+    bool operator<(const EncodedKey& o) const { return std::memcmp(bytes, o.bytes, kKeyLen) < 0; }
+    bool operator==(const EncodedKey& o) const { return std::memcmp(bytes, o.bytes, kKeyLen) == 0; }
 };
 
 static_assert(std::is_trivially_copyable<EncodedKey>::value,
@@ -39,19 +39,19 @@ static_assert(sizeof(EncodedKey) == kKeyLen, "EncodedKey must be exactly kKeyLen
 
 // Build an EncodedKey from a typed key (caller knows T at compile time).
 template <typename T>
-inline EncodedKey MakeEncodedKey(const T &v) {
-  EncodedKey k;
-  KeyEncoder<T>::Encode(v, k.bytes);
-  return k;
+inline EncodedKey MakeEncodedKey(const T& v) {
+    EncodedKey k;
+    KeyEncoder<T>::Encode(v, k.bytes);
+    return k;
 }
 
 // Build an EncodedKey from already-encoded bytes (must be exactly kKeyLen).
-inline EncodedKey EncodedKeyFromSlice(const Slice &s) {
-  EncodedKey k;
-  std::memcpy(k.bytes, s.data(), kKeyLen);
-  return k;
+inline EncodedKey EncodedKeyFromSlice(const Slice& s) {
+    EncodedKey k;
+    std::memcpy(k.bytes, s.data(), kKeyLen);
+    return k;
 }
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ENCODEDKEY_H
+#endif // DBPLAYGROUND_ENCODEDKEY_H

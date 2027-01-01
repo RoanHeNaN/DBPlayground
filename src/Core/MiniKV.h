@@ -24,23 +24,24 @@ namespace dbplay {
 // on a new file it is created with the given declared types. Close() (also run
 // by the destructor) flushes the catalog and pages so it can be reopened.
 class MiniKV {
- public:
-  explicit MiniKV(std::string path = "dbplayground.db", Type key_type = Type::Int64, Type value_type = Type::Int64);
-  ~MiniKV();
+public:
+    explicit MiniKV(std::string path = "dbplayground.db", Type key_type = Type::Int64,
+                    Type value_type = Type::Int64);
+    ~MiniKV();
 
-  bool Insert(const Slice &key, const Slice &value);
-  bool Get(const Slice &key, std::string *value);
-  bool Remove(const Slice &key);
+    bool Insert(const Slice& key, const Slice& value);
+    bool Get(const Slice& key, std::string* value);
+    bool Remove(const Slice& key);
 
-  void Close();  // idempotent: persist catalog + flush pages
+    void Close(); // idempotent: persist catalog + flush pages
 
- private:
-  std::shared_ptr<DiskManager> disk_manager_;
-  std::shared_ptr<BufferPoolManager> buffer_pool_manager_;
-  std::unique_ptr<IStorageEngine> engine_;
-  bool closed_ = false;
+private:
+    std::shared_ptr<DiskManager> disk_manager_;
+    std::shared_ptr<BufferPoolManager> buffer_pool_manager_;
+    std::unique_ptr<IStorageEngine> engine_;
+    bool closed_ = false;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_MINIKV_H
+#endif // DBPLAYGROUND_MINIKV_H

@@ -22,23 +22,23 @@
 namespace dbplay {
 
 class MemStorage : public IStorage {
- public:
-  std::unique_ptr<IInputFile> OpenInput(const std::string &path) override;
-  std::unique_ptr<IOutputStream> OpenOutput(const std::string &path) override;
-  CreateFileResult CreateIfAbsent(const std::string &path, const Slice &bytes) override;
-  bool Exists(const std::string &path) const override;
-  std::vector<std::string> List(const std::string &prefix) const override;
-  void Delete(const std::string &path) override;
+public:
+    std::unique_ptr<IInputFile> OpenInput(const std::string& path) override;
+    std::unique_ptr<IOutputStream> OpenOutput(const std::string& path) override;
+    CreateFileResult CreateIfAbsent(const std::string& path, const Slice& bytes) override;
+    bool Exists(const std::string& path) const override;
+    std::vector<std::string> List(const std::string& prefix) const override;
+    void Delete(const std::string& path) override;
 
-  // Called by this store's IOutputStream on Close() to publish written bytes.
-  // Not part of IStorage; an implementation detail of MemStorage's streams.
-  void Put(const std::string &path, std::string bytes);
+    // Called by this store's IOutputStream on Close() to publish written bytes.
+    // Not part of IStorage; an implementation detail of MemStorage's streams.
+    void Put(const std::string& path, std::string bytes);
 
- private:
-  mutable std::mutex mutex_;
-  std::unordered_map<std::string, std::string> files_;
+private:
+    mutable std::mutex mutex_;
+    std::unordered_map<std::string, std::string> files_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_MEMSTORAGE_H
+#endif // DBPLAYGROUND_MEMSTORAGE_H

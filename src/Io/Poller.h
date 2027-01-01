@@ -20,30 +20,30 @@ class Channel;
 class EventLoop;
 
 class Poller {
- public:
-  using ChannelList = std::vector<Channel *>;
+public:
+    using ChannelList = std::vector<Channel*>;
 
-  explicit Poller(EventLoop *loop);
-  ~Poller();
-  DISALLOW_COPY_AND_MOVE(Poller);
+    explicit Poller(EventLoop* loop);
+    ~Poller();
+    DISALLOW_COPY_AND_MOVE(Poller);
 
-  // Block up to timeout_ms waiting for IO, then append every channel whose fd
-  // fired to active_channels.
-  void Poll(int timeout_ms, ChannelList *active_channels);
+    // Block up to timeout_ms waiting for IO, then append every channel whose fd
+    // fired to active_channels.
+    void Poll(int timeout_ms, ChannelList* active_channels);
 
-  // Register a new channel or update the watched events of an existing one.
-  void UpdateChannel(Channel *channel);
-  // Drop a channel entirely; must be called before its fd is closed.
-  void RemoveChannel(Channel *channel);
+    // Register a new channel or update the watched events of an existing one.
+    void UpdateChannel(Channel* channel);
+    // Drop a channel entirely; must be called before its fd is closed.
+    void RemoveChannel(Channel* channel);
 
-  bool HasChannel(Channel *channel) const;
+    bool HasChannel(Channel* channel) const;
 
- private:
-  void FillActiveChannels(int num_events, ChannelList *active_channels) const;
+private:
+    void FillActiveChannels(int num_events, ChannelList* active_channels) const;
 
-  EventLoop *loop_;
-  std::vector<struct pollfd> pollfds_;
-  std::map<int, Channel *> channels_;  // fd -> Channel
+    EventLoop* loop_;
+    std::vector<struct pollfd> pollfds_;
+    std::map<int, Channel*> channels_; // fd -> Channel
 };
 
-}  // namespace dbplay
+} // namespace dbplay

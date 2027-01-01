@@ -11,11 +11,11 @@
 namespace dbplay {
 
 class Random {
- public:
-  int32_t GetValue();
-  std::vector<int32_t> GetSequence();
+public:
+    int32_t GetValue();
+    std::vector<int32_t> GetSequence();
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_RANDOM_H
+#endif // DBPLAYGROUND_RANDOM_H

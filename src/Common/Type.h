@@ -15,32 +15,32 @@
 namespace dbplay {
 
 enum class Type : uint8_t {
-  Invalid = 0,
-  Int32,
-  Int64,
-  Float,
-  Double,
-  Bool,
-  String,
-  Blob,
+    Invalid = 0,
+    Int32,
+    Int64,
+    Float,
+    Double,
+    Bool,
+    String,
+    Blob,
 };
 
 // Fixed-width types are the only ones currently allowed as KEYS (they encode to
 // a fixed-width EncodedKey). String/Blob are allowed as VALUES (opaque bytes in
 // the TupleStore) but not yet as keys — that needs variable-length keys.
 inline bool IsFixedWidthType(Type t) {
-  switch (t) {
+    switch (t) {
     case Type::Int32:
     case Type::Int64:
     case Type::Float:
     case Type::Double:
     case Type::Bool:
-      return true;
+        return true;
     default:
-      return false;
-  }
+        return false;
+    }
 }
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_TYPE_H
+#endif // DBPLAYGROUND_TYPE_H

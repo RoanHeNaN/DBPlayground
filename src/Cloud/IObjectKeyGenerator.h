@@ -8,12 +8,12 @@ namespace dbplay {
 // Generates unique table-relative immutable keys. Implementations may use
 // UUIDs, ULIDs, or another collision-resistant scheme.
 class IObjectKeyGenerator {
- public:
-  virtual ~IObjectKeyGenerator() = default;
-  virtual std::string NewDataFileKey(const std::string &table_id) = 0;
-  virtual std::string NewManifestKey(const std::string &table_id) = 0;
+public:
+    virtual ~IObjectKeyGenerator() = default;
+    virtual std::string NewDataFileKey(const std::string& table_id) = 0;
+    virtual std::string NewManifestKey(const std::string& table_id) = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_IOBJECTKEYGENERATOR_H
+#endif // DBPLAYGROUND_IOBJECTKEYGENERATOR_H

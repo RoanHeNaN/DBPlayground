@@ -18,12 +18,12 @@
 namespace dbplay {
 
 class ZlibCompression : public ICompression {
- public:
-  CompressionId id() const override { return CompressionId::Zlib; }
-  void Compress(const Slice &in, std::string *out) const override;
-  void Decompress(const Slice &in, size_t raw_size, std::string *out) const override;
+public:
+    CompressionId id() const override { return CompressionId::Zlib; }
+    void Compress(const Slice& in, std::string* out) const override;
+    void Decompress(const Slice& in, size_t raw_size, std::string* out) const override;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ZLIBCOMPRESSION_H
+#endif // DBPLAYGROUND_ZLIBCOMPRESSION_H

@@ -23,22 +23,23 @@
 namespace dbplay {
 
 class TableSource : public ITableSource {
- public:
-  TableSource(std::shared_ptr<IFileFormat> format, std::shared_ptr<IStorage> store, std::vector<std::string> files)
-      : format_(std::move(format)), store_(std::move(store)), files_(std::move(files)) {}
+public:
+    TableSource(std::shared_ptr<IFileFormat> format, std::shared_ptr<IStorage> store,
+                std::vector<std::string> files)
+            : format_(std::move(format)), store_(std::move(store)), files_(std::move(files)) {}
 
-  const Schema &schema() const override { return format_->schema(); }
+    const Schema& schema() const override { return format_->schema(); }
 
-  std::unique_ptr<IBatchCursor> Scan(const std::vector<int> &projection) override {
-    return format_->Scan(*store_, files_, projection);
-  }
+    std::unique_ptr<IBatchCursor> Scan(const std::vector<int>& projection) override {
+        return format_->Scan(*store_, files_, projection);
+    }
 
- private:
-  std::shared_ptr<IFileFormat> format_;
-  std::shared_ptr<IStorage> store_;
-  std::vector<std::string> files_;
+private:
+    std::shared_ptr<IFileFormat> format_;
+    std::shared_ptr<IStorage> store_;
+    std::vector<std::string> files_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_TABLESOURCE_H
+#endif // DBPLAYGROUND_TABLESOURCE_H

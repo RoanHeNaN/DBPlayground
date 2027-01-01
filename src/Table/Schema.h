@@ -17,12 +17,12 @@
 namespace dbplay {
 
 struct Field {
-  std::string name;
-  Type type;
+    std::string name;
+    Type type;
 };
 
 using Schema = std::vector<Field>;
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_SCHEMA_H
+#endif // DBPLAYGROUND_SCHEMA_H

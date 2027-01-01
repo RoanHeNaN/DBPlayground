@@ -18,23 +18,23 @@
 namespace dbplay {
 
 class S3FileStorage : public IStorage {
- public:
-  S3FileStorage(std::shared_ptr<s3::S3Client> client, std::string bucket);
+public:
+    S3FileStorage(std::shared_ptr<s3::S3Client> client, std::string bucket);
 
-  std::unique_ptr<IInputFile> OpenInput(const std::string &path) override;
-  std::unique_ptr<IOutputStream> OpenOutput(const std::string &path) override;
-  CreateFileResult CreateIfAbsent(const std::string &path, const Slice &bytes) override;
-  bool Exists(const std::string &path) const override;
-  std::vector<std::string> List(const std::string &prefix) const override;
-  void Delete(const std::string &path) override;
+    std::unique_ptr<IInputFile> OpenInput(const std::string& path) override;
+    std::unique_ptr<IOutputStream> OpenOutput(const std::string& path) override;
+    CreateFileResult CreateIfAbsent(const std::string& path, const Slice& bytes) override;
+    bool Exists(const std::string& path) const override;
+    std::vector<std::string> List(const std::string& prefix) const override;
+    void Delete(const std::string& path) override;
 
- private:
-  std::string ObjectKey(const std::string &path) const { return bucket_ + "/" + path; }
+private:
+    std::string ObjectKey(const std::string& path) const { return bucket_ + "/" + path; }
 
-  std::shared_ptr<s3::S3Client> client_;
-  std::string bucket_;
+    std::shared_ptr<s3::S3Client> client_;
+    std::string bucket_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_S3_S3FILESTORAGE_H
+#endif // DBPLAYGROUND_S3_S3FILESTORAGE_H

@@ -8,11 +8,11 @@
 namespace dbplay {
 
 class ICloudCatalog {
- public:
-  virtual ~ICloudCatalog() = default;
-  virtual std::optional<TableDescriptor> Resolve(const TableName &name) const = 0;
+public:
+    virtual ~ICloudCatalog() = default;
+    virtual std::optional<TableDescriptor> Resolve(const TableName& name) const = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ICLOUDCATALOG_H
+#endif // DBPLAYGROUND_ICLOUDCATALOG_H

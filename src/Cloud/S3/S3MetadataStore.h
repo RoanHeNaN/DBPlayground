@@ -25,23 +25,26 @@
 namespace dbplay {
 
 class S3MetadataStore : public IMetadataStore {
- public:
-  S3MetadataStore(std::shared_ptr<s3::S3Client> client, std::string bucket);
+public:
+    S3MetadataStore(std::shared_ptr<s3::S3Client> client, std::string bucket);
 
-  std::optional<VersionedValue> Get(const std::string &key) const override;
-  ConditionalWriteResult PutIfAbsent(const std::string &key, const Slice &value, MetadataVersion *new_version) override;
-  ConditionalWriteResult CompareExchange(const std::string &key, const MetadataVersion &expected, const Slice &value,
-                                         MetadataVersion *new_version) override;
+    std::optional<VersionedValue> Get(const std::string& key) const override;
+    ConditionalWriteResult PutIfAbsent(const std::string& key, const Slice& value,
+                                       MetadataVersion* new_version) override;
+    ConditionalWriteResult CompareExchange(const std::string& key, const MetadataVersion& expected,
+                                           const Slice& value,
+                                           MetadataVersion* new_version) override;
 
- private:
-  std::string ObjectKey(const std::string &key) const { return bucket_ + "/" + key; }
-  // Resolve the ETag after a successful write; PUT usually returns it, else HEAD.
-  MetadataVersion ResolveVersion(const std::string &key, const s3::S3Response &put_response) const;
+private:
+    std::string ObjectKey(const std::string& key) const { return bucket_ + "/" + key; }
+    // Resolve the ETag after a successful write; PUT usually returns it, else HEAD.
+    MetadataVersion ResolveVersion(const std::string& key,
+                                   const s3::S3Response& put_response) const;
 
-  std::shared_ptr<s3::S3Client> client_;
-  std::string bucket_;
+    std::shared_ptr<s3::S3Client> client_;
+    std::string bucket_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_S3_S3METADATASTORE_H
+#endif // DBPLAYGROUND_S3_S3METADATASTORE_H

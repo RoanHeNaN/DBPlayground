@@ -17,15 +17,15 @@
 namespace dbplay {
 
 class IKvCursor {
- public:
-  virtual ~IKvCursor() = default;
+public:
+    virtual ~IKvCursor() = default;
 
-  virtual bool Valid() const = 0;
-  virtual void Next() = 0;
-  virtual Slice Key() const = 0;    // encoded key bytes
-  virtual Slice Value() const = 0;  // value bytes
+    virtual bool Valid() const = 0;
+    virtual void Next() = 0;
+    virtual Slice Key() const = 0;   // encoded key bytes
+    virtual Slice Value() const = 0; // value bytes
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_IKVCURSOR_H
+#endif // DBPLAYGROUND_IKVCURSOR_H

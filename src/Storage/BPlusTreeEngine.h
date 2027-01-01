@@ -32,32 +32,32 @@
 namespace dbplay {
 
 class BPlusTreeEngine : public IStorageEngine {
- public:
-  // `is_new` selects create (reserve + init page 0) vs open (read page 0). For
-  // create, key_type/value_type are recorded in the meta; for open they are
-  // read from it (the passed values are ignored).
-  BPlusTreeEngine(std::shared_ptr<BufferPoolManager> buffer_pool_manager, bool is_new, Type key_type = Type::Invalid,
-                  Type value_type = Type::Invalid);
+public:
+    // `is_new` selects create (reserve + init page 0) vs open (read page 0). For
+    // create, key_type/value_type are recorded in the meta; for open they are
+    // read from it (the passed values are ignored).
+    BPlusTreeEngine(std::shared_ptr<BufferPoolManager> buffer_pool_manager, bool is_new,
+                    Type key_type = Type::Invalid, Type value_type = Type::Invalid);
 
-  // key must be an order-preserving encoding of exactly kKeyLen bytes (produced
-  // by encode_key<T>); value is opaque bytes.
-  bool Insert(const Slice &key, const Slice &value) override;
-  bool Get(const Slice &key, std::string *value) override;
-  bool Remove(const Slice &key) override;
-  void Flush() override;
-  std::unique_ptr<IKvCursor> NewCursor() override;
+    // key must be an order-preserving encoding of exactly kKeyLen bytes (produced
+    // by encode_key<T>); value is opaque bytes.
+    bool Insert(const Slice& key, const Slice& value) override;
+    bool Get(const Slice& key, std::string* value) override;
+    bool Remove(const Slice& key) override;
+    void Flush() override;
+    std::unique_ptr<IKvCursor> NewCursor() override;
 
-  Type key_type() const { return key_type_; }
-  Type value_type() const { return value_type_; }
+    Type key_type() const { return key_type_; }
+    Type value_type() const { return value_type_; }
 
- private:
-  std::shared_ptr<BufferPoolManager> buffer_pool_manager_;
-  std::unique_ptr<BPlusTree> index_;    // EncodedKey -> RID
-  std::unique_ptr<TupleStore> tuples_;  // RID -> value bytes
-  Type key_type_;
-  Type value_type_;
+private:
+    std::shared_ptr<BufferPoolManager> buffer_pool_manager_;
+    std::unique_ptr<BPlusTree> index_;   // EncodedKey -> RID
+    std::unique_ptr<TupleStore> tuples_; // RID -> value bytes
+    Type key_type_;
+    Type value_type_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_BPLUSTREEENGINE_H
+#endif // DBPLAYGROUND_BPLUSTREEENGINE_H

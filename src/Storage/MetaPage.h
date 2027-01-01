@@ -18,20 +18,20 @@
 
 namespace dbplay {
 
-constexpr uint32_t kMetaMagic = 0x44425047;  // 'DBPG'
+constexpr uint32_t kMetaMagic = 0x44425047; // 'DBPG'
 constexpr uint32_t kMetaVersion = 1;
 
 // Overlaid on the raw bytes of page 0 via reinterpret_cast<MetaPage*>(data).
 struct MetaPage {
-  uint32_t magic;                 // kMetaMagic, identifies a dbplayground file
-  uint32_t version;               // kMetaVersion / encoding version
-  uint8_t key_type;               // Type (declared key type)
-  uint8_t value_type;             // Type (declared value type)
-  uint8_t pad[2];                 // keep the following fields 4-byte aligned
-  page_id_t root_page_id;         // B+Tree root, or INVALID_PAGE_ID if empty
-  page_id_t tuple_first_page_id;  // TupleStore chain head, or INVALID_PAGE_ID
+    uint32_t magic;                // kMetaMagic, identifies a dbplayground file
+    uint32_t version;              // kMetaVersion / encoding version
+    uint8_t key_type;              // Type (declared key type)
+    uint8_t value_type;            // Type (declared value type)
+    uint8_t pad[2];                // keep the following fields 4-byte aligned
+    page_id_t root_page_id;        // B+Tree root, or INVALID_PAGE_ID if empty
+    page_id_t tuple_first_page_id; // TupleStore chain head, or INVALID_PAGE_ID
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_METAPAGE_H
+#endif // DBPLAYGROUND_METAPAGE_H

@@ -4,4 +4,4 @@
 
 #include "Random.h"
 
-namespace dbplay {}  // namespace dbplay
+namespace dbplay {} // namespace dbplay

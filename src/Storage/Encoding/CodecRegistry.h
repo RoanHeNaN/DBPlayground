@@ -16,15 +16,15 @@
 namespace dbplay {
 
 class CodecRegistry {
- public:
-  // The process-wide registry (codecs are stateless singletons).
-  static const CodecRegistry &Instance();
+public:
+    // The process-wide registry (codecs are stateless singletons).
+    static const CodecRegistry& Instance();
 
-  // Throw std::invalid_argument if the id is unknown.
-  const ICodec &Get(EncodingId id) const;
-  const ICompression &Get(CompressionId id) const;
+    // Throw std::invalid_argument if the id is unknown.
+    const ICodec& Get(EncodingId id) const;
+    const ICompression& Get(CompressionId id) const;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_CODECREGISTRY_H
+#endif // DBPLAYGROUND_CODECREGISTRY_H

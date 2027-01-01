@@ -18,26 +18,26 @@
 namespace dbplay {
 
 struct Value {
-  Type type = Type::Invalid;
-  int64_t int_val = 0;    // Int32 / Int64 / Bool
-  double dbl_val = 0.0;   // Float / Double
-  std::string bytes_val;  // String / Blob
+    Type type = Type::Invalid;
+    int64_t int_val = 0;   // Int32 / Int64 / Bool
+    double dbl_val = 0.0;  // Float / Double
+    std::string bytes_val; // String / Blob
 
-  static Value Int32(int32_t v) { return {Type::Int32, v, 0.0, {}}; }
-  static Value Int64(int64_t v) { return {Type::Int64, v, 0.0, {}}; }
-  static Value Bool(bool v) { return {Type::Bool, v ? 1 : 0, 0.0, {}}; }
-  static Value Float(float v) { return {Type::Float, 0, static_cast<double>(v), {}}; }
-  static Value Double(double v) { return {Type::Double, 0, v, {}}; }
-  static Value String(std::string v) { return {Type::String, 0, 0.0, std::move(v)}; }
+    static Value Int32(int32_t v) { return {Type::Int32, v, 0.0, {}}; }
+    static Value Int64(int64_t v) { return {Type::Int64, v, 0.0, {}}; }
+    static Value Bool(bool v) { return {Type::Bool, v ? 1 : 0, 0.0, {}}; }
+    static Value Float(float v) { return {Type::Float, 0, static_cast<double>(v), {}}; }
+    static Value Double(double v) { return {Type::Double, 0, v, {}}; }
+    static Value String(std::string v) { return {Type::String, 0, 0.0, std::move(v)}; }
 
-  int32_t AsInt32() const { return static_cast<int32_t>(int_val); }
-  int64_t AsInt64() const { return int_val; }
-  bool AsBool() const { return int_val != 0; }
-  float AsFloat() const { return static_cast<float>(dbl_val); }
-  double AsDouble() const { return dbl_val; }
-  const std::string &AsString() const { return bytes_val; }
+    int32_t AsInt32() const { return static_cast<int32_t>(int_val); }
+    int64_t AsInt64() const { return int_val; }
+    bool AsBool() const { return int_val != 0; }
+    float AsFloat() const { return static_cast<float>(dbl_val); }
+    double AsDouble() const { return dbl_val; }
+    const std::string& AsString() const { return bytes_val; }
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_VALUE_H
+#endif // DBPLAYGROUND_VALUE_H

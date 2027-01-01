@@ -20,23 +20,23 @@ namespace dbplay {
 
 // Yields the scan result one Chunk (batch of rows, column-major) at a time.
 class IBatchCursor {
- public:
-  virtual ~IBatchCursor() = default;
-  // Fill *out with the next batch; returns false when the scan is exhausted.
-  virtual bool Next(Chunk *out) = 0;
+public:
+    virtual ~IBatchCursor() = default;
+    // Fill *out with the next batch; returns false when the scan is exhausted.
+    virtual bool Next(Chunk* out) = 0;
 };
 
 class ITableSource {
- public:
-  virtual ~ITableSource() = default;
+public:
+    virtual ~ITableSource() = default;
 
-  virtual const Schema &schema() const = 0;
+    virtual const Schema& schema() const = 0;
 
-  // Projection pushdown: `projection` are schema field indices to materialize,
-  // in the desired output order. Only those columns appear in the Chunks.
-  virtual std::unique_ptr<IBatchCursor> Scan(const std::vector<int> &projection) = 0;
+    // Projection pushdown: `projection` are schema field indices to materialize,
+    // in the desired output order. Only those columns appear in the Chunks.
+    virtual std::unique_ptr<IBatchCursor> Scan(const std::vector<int>& projection) = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ITABLESOURCE_H
+#endif // DBPLAYGROUND_ITABLESOURCE_H

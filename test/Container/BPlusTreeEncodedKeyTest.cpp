@@ -27,80 +27,83 @@ namespace {
 constexpr char kTestDb[] = "bplustree_encoded_test.db";
 
 std::shared_ptr<BufferPoolManager> MakeBpm() {
-  auto disk_manager = std::make_shared<DiskManager>(kTestDb);
-  // Large pool: keep these functional tests off the (pre-existing, slow and
-  // possibly buggy) eviction path so they isolate the EncodedKey behaviour.
-  return std::make_shared<BufferPoolManager>(1000, disk_manager);
+    auto disk_manager = std::make_shared<DiskManager>(kTestDb);
+    // Large pool: keep these functional tests off the (pre-existing, slow and
+    // possibly buggy) eviction path so they isolate the EncodedKey behaviour.
+    return std::make_shared<BufferPoolManager>(1000, disk_manager);
 }
-}  // namespace
+} // namespace
 
 TEST(BPlusTreeEncodedKeyTest, InsertGetSequential) {
-  auto bpm = MakeBpm();
-  BPlusTree tree{bpm, 3, 4};  // small fanout to force splits
-  auto txn = std::make_unique<Transaction>(0);
+    auto bpm = MakeBpm();
+    BPlusTree tree {bpm, 3, 4}; // small fanout to force splits
+    auto txn = std::make_unique<Transaction>(0);
 
-  const int n = 300;
-  for (int i = 0; i < n; ++i) {
-    ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(i), RID(i, i), txn.get())) << "i=" << i;
-  }
-  for (int i = 0; i < n; ++i) {
-    RID out;
-    ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(i), out, txn.get())) << "i=" << i;
-    EXPECT_EQ(out, RID(i, i)) << "i=" << i;
-  }
+    const int n = 300;
+    for (int i = 0; i < n; ++i) {
+        ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(i), RID(i, i), txn.get())) << "i=" << i;
+    }
+    for (int i = 0; i < n; ++i) {
+        RID out;
+        ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(i), out, txn.get())) << "i=" << i;
+        EXPECT_EQ(out, RID(i, i)) << "i=" << i;
+    }
 
-  txn.release();
-  remove(kTestDb);
+    txn.release();
+    remove(kTestDb);
 }
 
 TEST(BPlusTreeEncodedKeyTest, ShuffledInsertWithNegatives) {
-  auto bpm = MakeBpm();
-  BPlusTree tree{bpm, 3, 4};
-  auto txn = std::make_unique<Transaction>(0);
+    auto bpm = MakeBpm();
+    BPlusTree tree {bpm, 3, 4};
+    auto txn = std::make_unique<Transaction>(0);
 
-  std::vector<int64_t> keys;
-  for (int64_t k = -150; k < 150; ++k) {
-    keys.push_back(k);
-  }
-  std::mt19937 rng(12345);  // fixed seed: deterministic
-  std::shuffle(keys.begin(), keys.end(), rng);
+    std::vector<int64_t> keys;
+    for (int64_t k = -150; k < 150; ++k) {
+        keys.push_back(k);
+    }
+    std::mt19937 rng(12345); // fixed seed: deterministic
+    std::shuffle(keys.begin(), keys.end(), rng);
 
-  for (size_t i = 0; i < keys.size(); ++i) {
-    ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(keys[i]), RID(static_cast<page_id_t>(i), static_cast<uint32_t>(i)),
-                            txn.get()))
-        << "key=" << keys[i];
-  }
+    for (size_t i = 0; i < keys.size(); ++i) {
+        ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(keys[i]),
+                                RID(static_cast<page_id_t>(i), static_cast<uint32_t>(i)),
+                                txn.get()))
+                << "key=" << keys[i];
+    }
 
-  // Every inserted key resolves to the RID it was stored with, regardless of
-  // insertion order or sign.
-  for (size_t i = 0; i < keys.size(); ++i) {
-    RID out;
-    ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(keys[i]), out, txn.get())) << "key=" << keys[i];
-    EXPECT_EQ(out, RID(static_cast<page_id_t>(i), static_cast<uint32_t>(i))) << "key=" << keys[i];
-  }
+    // Every inserted key resolves to the RID it was stored with, regardless of
+    // insertion order or sign.
+    for (size_t i = 0; i < keys.size(); ++i) {
+        RID out;
+        ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(keys[i]), out, txn.get()))
+                << "key=" << keys[i];
+        EXPECT_EQ(out, RID(static_cast<page_id_t>(i), static_cast<uint32_t>(i)))
+                << "key=" << keys[i];
+    }
 
-  // A key that was never inserted must miss.
-  RID missing;
-  EXPECT_FALSE(tree.GetValue(MakeEncodedKey<int64_t>(9999), missing, txn.get()));
+    // A key that was never inserted must miss.
+    RID missing;
+    EXPECT_FALSE(tree.GetValue(MakeEncodedKey<int64_t>(9999), missing, txn.get()));
 
-  txn.release();
-  remove(kTestDb);
+    txn.release();
+    remove(kTestDb);
 }
 
 TEST(BPlusTreeEncodedKeyTest, DuplicateInsertRejected) {
-  auto bpm = MakeBpm();
-  BPlusTree tree{bpm, 3, 4};
-  auto txn = std::make_unique<Transaction>(0);
+    auto bpm = MakeBpm();
+    BPlusTree tree {bpm, 3, 4};
+    auto txn = std::make_unique<Transaction>(0);
 
-  ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(42), RID(1, 1), txn.get()));
-  EXPECT_FALSE(tree.Insert(MakeEncodedKey<int64_t>(42), RID(2, 2), txn.get()));
+    ASSERT_TRUE(tree.Insert(MakeEncodedKey<int64_t>(42), RID(1, 1), txn.get()));
+    EXPECT_FALSE(tree.Insert(MakeEncodedKey<int64_t>(42), RID(2, 2), txn.get()));
 
-  RID out;
-  ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(42), out, txn.get()));
-  EXPECT_EQ(out, RID(1, 1));  // original value retained
+    RID out;
+    ASSERT_TRUE(tree.GetValue(MakeEncodedKey<int64_t>(42), out, txn.get()));
+    EXPECT_EQ(out, RID(1, 1)); // original value retained
 
-  txn.release();
-  remove(kTestDb);
+    txn.release();
+    remove(kTestDb);
 }
 
-}  // namespace dbplay
+} // namespace dbplay

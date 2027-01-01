@@ -12,17 +12,18 @@ namespace dbplay {
 
 // Resolves a CURRENT/manifest snapshot and contiguous WAL sequence without LIST.
 class TableSnapshotLoader {
- public:
-  TableSnapshotLoader(TableDescriptor table, std::shared_ptr<IMetadataStore> metadata, std::shared_ptr<IStorage> files);
+public:
+    TableSnapshotLoader(TableDescriptor table, std::shared_ptr<IMetadataStore> metadata,
+                        std::shared_ptr<IStorage> files);
 
-  std::optional<TableSnapshot> Load(size_t probe_limit = 0) const;
+    std::optional<TableSnapshot> Load(size_t probe_limit = 0) const;
 
- private:
-  TableDescriptor table_;
-  std::shared_ptr<IStorage> files_;
-  SequentialStateStore state_store_;
+private:
+    TableDescriptor table_;
+    std::shared_ptr<IStorage> files_;
+    SequentialStateStore state_store_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_TABLESNAPSHOTLOADER_H
+#endif // DBPLAYGROUND_TABLESNAPSHOTLOADER_H

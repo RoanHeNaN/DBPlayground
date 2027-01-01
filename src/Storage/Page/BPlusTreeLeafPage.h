@@ -42,40 +42,41 @@ namespace dbplay {
  *  -------------------------------------------------
  */
 class BPlusTreeLeafPage : public BPlusTreePage {
- public:
-  using MappingType = std::pair<EncodedKey, RID>;
+public:
+    using MappingType = std::pair<EncodedKey, RID>;
 
-  // After creating a new leaf page from buffer pool, must call initialize
-  // method to set default values
-  void Init(page_id_t page_id, page_id_t parent_id = INVALID_PAGE_ID, int max_size = LEAF_PAGE_SIZE);
-  // helper methods
-  page_id_t GetNextPageId() const;
-  void SetNextPageId(page_id_t next_page_id);
-  EncodedKey KeyAt(int index) const;
-  int KeyIndex(const EncodedKey &key) const;
-  const MappingType &GetItem(int index);
+    // After creating a new leaf page from buffer pool, must call initialize
+    // method to set default values
+    void Init(page_id_t page_id, page_id_t parent_id = INVALID_PAGE_ID,
+              int max_size = LEAF_PAGE_SIZE);
+    // helper methods
+    page_id_t GetNextPageId() const;
+    void SetNextPageId(page_id_t next_page_id);
+    EncodedKey KeyAt(int index) const;
+    int KeyIndex(const EncodedKey& key) const;
+    const MappingType& GetItem(int index);
 
-  // insert and delete methods
-  int Insert(const EncodedKey &key, const RID &value);
-  bool Lookup(const EncodedKey &key, RID *value) const;
-  int RemoveAndDeleteRecord(const EncodedKey &key);
+    // insert and delete methods
+    int Insert(const EncodedKey& key, const RID& value);
+    bool Lookup(const EncodedKey& key, RID* value) const;
+    int RemoveAndDeleteRecord(const EncodedKey& key);
 
-  // Split and Merge utility methods
-  void MoveHalfTo(BPlusTreeLeafPage *recipient);
-  void MoveAllTo(BPlusTreeLeafPage *recipient);
-  void MoveFirstToEndOf(BPlusTreeLeafPage *recipient);
-  void MoveLastToFrontOf(BPlusTreeLeafPage *recipient);
+    // Split and Merge utility methods
+    void MoveHalfTo(BPlusTreeLeafPage* recipient);
+    void MoveAllTo(BPlusTreeLeafPage* recipient);
+    void MoveFirstToEndOf(BPlusTreeLeafPage* recipient);
+    void MoveLastToFrontOf(BPlusTreeLeafPage* recipient);
 
-  std::string ToString() const;
+    std::string ToString() const;
 
- private:
-  void CopyNFrom(MappingType *items, int size);
-  void CopyLastFrom(const MappingType &item);
-  void CopyFirstFrom(const MappingType &item);
-  page_id_t next_page_id_;
-  // `array_` is the name of the variable. The syntax is the same as `MappingType arr[0]` or `int arr[0]`.
-  // To assign `array_` to another variable, you must use `const`, since `array_` is constant. Example:
-  // `const MappingType *ptr = array_;`.
-  MappingType array_[0];
+private:
+    void CopyNFrom(MappingType* items, int size);
+    void CopyLastFrom(const MappingType& item);
+    void CopyFirstFrom(const MappingType& item);
+    page_id_t next_page_id_;
+    // `array_` is the name of the variable. The syntax is the same as `MappingType arr[0]` or `int arr[0]`.
+    // To assign `array_` to another variable, you must use `const`, since `array_` is constant. Example:
+    // `const MappingType *ptr = array_;`.
+    MappingType array_[0];
 };
-}  // namespace dbplay
+} // namespace dbplay

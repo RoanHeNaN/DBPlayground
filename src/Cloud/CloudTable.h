@@ -22,33 +22,34 @@ namespace dbplay {
 // Long-lived per-table composition root cached by a node. Each query gets a
 // new immutable CloudTableSource; each active owner gets a table-local writer.
 class CloudTable {
- public:
-  CloudTable(TableDescriptor descriptor, std::shared_ptr<IStorage> files, std::shared_ptr<IMetadataStore> metadata,
-             std::shared_ptr<IFileFormat> data_format, WalProbePolicy probe_policy = {});
+public:
+    CloudTable(TableDescriptor descriptor, std::shared_ptr<IStorage> files,
+               std::shared_ptr<IMetadataStore> metadata, std::shared_ptr<IFileFormat> data_format,
+               WalProbePolicy probe_policy = {});
 
-  const TableDescriptor &descriptor() const { return descriptor_; }
+    const TableDescriptor& descriptor() const { return descriptor_; }
 
-  std::optional<TableSnapshot> LoadSnapshot(bool probe_unpublished = true) const;
-  std::unique_ptr<ITableSource> OpenSnapshot(bool probe_unpublished = true) const;
-  std::unique_ptr<CloudTableWriter> NewWriter(size_t max_publish_attempts = 4) const;
-  std::unique_ptr<CloudWalIndexer> NewIndexer(std::shared_ptr<IObjectKeyGenerator> keys,
-                                              size_t max_publish_attempts = 4) const;
+    std::optional<TableSnapshot> LoadSnapshot(bool probe_unpublished = true) const;
+    std::unique_ptr<ITableSource> OpenSnapshot(bool probe_unpublished = true) const;
+    std::unique_ptr<CloudTableWriter> NewWriter(size_t max_publish_attempts = 4) const;
+    std::unique_ptr<CloudWalIndexer> NewIndexer(std::shared_ptr<IObjectKeyGenerator> keys,
+                                                size_t max_publish_attempts = 4) const;
 
- private:
-  TableDescriptor descriptor_;
-  std::shared_ptr<IStorage> files_;
-  std::shared_ptr<IMetadataStore> metadata_;
-  std::shared_ptr<IFileFormat> data_format_;
-  WalProbePolicy probe_policy_;
-  mutable std::atomic<size_t> probe_limit_;
+private:
+    TableDescriptor descriptor_;
+    std::shared_ptr<IStorage> files_;
+    std::shared_ptr<IMetadataStore> metadata_;
+    std::shared_ptr<IFileFormat> data_format_;
+    WalProbePolicy probe_policy_;
+    mutable std::atomic<size_t> probe_limit_;
 };
 
 class ICloudTableProvider {
- public:
-  virtual ~ICloudTableProvider() = default;
-  virtual std::shared_ptr<CloudTable> Get(const TableDescriptor &descriptor) = 0;
+public:
+    virtual ~ICloudTableProvider() = default;
+    virtual std::shared_ptr<CloudTable> Get(const TableDescriptor& descriptor) = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_CLOUDTABLE_H
+#endif // DBPLAYGROUND_CLOUDTABLE_H

@@ -20,35 +20,35 @@ class Channel;
 class Poller;
 
 class EventLoop {
- public:
-  EventLoop();
-  ~EventLoop();
-  DISALLOW_COPY_AND_MOVE(EventLoop);
+public:
+    EventLoop();
+    ~EventLoop();
+    DISALLOW_COPY_AND_MOVE(EventLoop);
 
-  // Run the poll -> dispatch loop until Quit() is called. Must run in the
-  // thread that constructed this EventLoop.
-  void Loop();
+    // Run the poll -> dispatch loop until Quit() is called. Must run in the
+    // thread that constructed this EventLoop.
+    void Loop();
 
-  // Stop the loop. (In N0 this is only safe to call from the loop thread, e.g.
-  // inside a channel callback; cross-thread Quit arrives with N1's wakeup.)
-  void Quit();
+    // Stop the loop. (In N0 this is only safe to call from the loop thread, e.g.
+    // inside a channel callback; cross-thread Quit arrives with N1's wakeup.)
+    void Quit();
 
-  // Channel registration, forwarded to the Poller. Loop-thread only.
-  void UpdateChannel(Channel *channel);
-  void RemoveChannel(Channel *channel);
-  bool HasChannel(Channel *channel);
+    // Channel registration, forwarded to the Poller. Loop-thread only.
+    void UpdateChannel(Channel* channel);
+    void RemoveChannel(Channel* channel);
+    bool HasChannel(Channel* channel);
 
-  bool IsInLoopThread() const { return thread_id_ == std::this_thread::get_id(); }
-  void AssertInLoopThread() const;
+    bool IsInLoopThread() const { return thread_id_ == std::this_thread::get_id(); }
+    void AssertInLoopThread() const;
 
- private:
-  using ChannelList = std::vector<Channel *>;
+private:
+    using ChannelList = std::vector<Channel*>;
 
-  std::atomic<bool> looping_;
-  std::atomic<bool> quit_;
-  const std::thread::id thread_id_;
-  std::unique_ptr<Poller> poller_;
-  ChannelList active_channels_;
+    std::atomic<bool> looping_;
+    std::atomic<bool> quit_;
+    const std::thread::id thread_id_;
+    std::unique_ptr<Poller> poller_;
+    ChannelList active_channels_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay

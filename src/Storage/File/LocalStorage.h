@@ -19,23 +19,23 @@
 namespace dbplay {
 
 class LocalStorage : public IStorage {
- public:
-  // Files live under `root` (created if absent). `path`s are relative to it.
-  explicit LocalStorage(std::string root);
+public:
+    // Files live under `root` (created if absent). `path`s are relative to it.
+    explicit LocalStorage(std::string root);
 
-  std::unique_ptr<IInputFile> OpenInput(const std::string &path) override;
-  std::unique_ptr<IOutputStream> OpenOutput(const std::string &path) override;
-  CreateFileResult CreateIfAbsent(const std::string &path, const Slice &bytes) override;
-  bool Exists(const std::string &path) const override;
-  std::vector<std::string> List(const std::string &prefix) const override;
-  void Delete(const std::string &path) override;
+    std::unique_ptr<IInputFile> OpenInput(const std::string& path) override;
+    std::unique_ptr<IOutputStream> OpenOutput(const std::string& path) override;
+    CreateFileResult CreateIfAbsent(const std::string& path, const Slice& bytes) override;
+    bool Exists(const std::string& path) const override;
+    std::vector<std::string> List(const std::string& prefix) const override;
+    void Delete(const std::string& path) override;
 
- private:
-  std::string FullPath(const std::string &path) const;
+private:
+    std::string FullPath(const std::string& path) const;
 
-  std::string root_;
+    std::string root_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_LOCALSTORAGE_H
+#endif // DBPLAYGROUND_LOCALSTORAGE_H

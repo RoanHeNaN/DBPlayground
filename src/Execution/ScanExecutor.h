@@ -19,12 +19,13 @@
 namespace dbplay {
 
 // Read one cell of a column as a typed Value (column -> Value, by type).
-Value ReadCell(const Column &col, size_t row);
+Value ReadCell(const Column& col, size_t row);
 
 // Scan `src` projecting `projection` and collect every row as a tuple of Values
 // (one Value per projected column, in projection order).
-std::vector<std::vector<Value>> CollectProjected(ITableSource &src, const std::vector<int> &projection);
+std::vector<std::vector<Value>> CollectProjected(ITableSource& src,
+                                                 const std::vector<int>& projection);
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_SCANEXECUTOR_H
+#endif // DBPLAYGROUND_SCANEXECUTOR_H

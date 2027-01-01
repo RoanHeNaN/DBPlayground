@@ -11,27 +11,29 @@
 namespace dbplay {
 
 class MemMetadataStore : public IMetadataStore {
- public:
-  std::optional<VersionedValue> Get(const std::string &key) const override;
-  ConditionalWriteResult PutIfAbsent(const std::string &key, const Slice &value, MetadataVersion *new_version) override;
-  ConditionalWriteResult CompareExchange(const std::string &key, const MetadataVersion &expected, const Slice &value,
-                                         MetadataVersion *new_version) override;
+public:
+    std::optional<VersionedValue> Get(const std::string& key) const override;
+    ConditionalWriteResult PutIfAbsent(const std::string& key, const Slice& value,
+                                       MetadataVersion* new_version) override;
+    ConditionalWriteResult CompareExchange(const std::string& key, const MetadataVersion& expected,
+                                           const Slice& value,
+                                           MetadataVersion* new_version) override;
 
-  void DeleteForTest(const std::string &key);
+    void DeleteForTest(const std::string& key);
 
- private:
-  struct Entry {
-    std::string value;
-    MetadataVersion version;
-  };
+private:
+    struct Entry {
+        std::string value;
+        MetadataVersion version;
+    };
 
-  MetadataVersion NextVersionLocked();
+    MetadataVersion NextVersionLocked();
 
-  mutable std::mutex mutex_;
-  std::unordered_map<std::string, Entry> entries_;
-  uint64_t next_version_ = 1;
+    mutable std::mutex mutex_;
+    std::unordered_map<std::string, Entry> entries_;
+    uint64_t next_version_ = 1;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_MEMMETADATASTORE_H
+#endif // DBPLAYGROUND_MEMMETADATASTORE_H

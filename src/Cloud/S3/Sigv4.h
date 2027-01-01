@@ -38,28 +38,28 @@ std::string UriEncode(std::string_view value, bool encode_slash);
 // signer percent-encodes each segment. `query` holds raw (undecoded)
 // key/value pairs; the signer encodes and sorts them.
 struct SigningInput {
-  std::string method;                                       // "GET", "PUT", ...
-  std::string canonical_uri;                                // "/bucket/key"
-  std::vector<std::pair<std::string, std::string>> query;   // raw pairs
-  std::string host;                                         // "127.0.0.1:19900"
-  std::string amz_date;                                     // "20240101T000000Z"
-  std::string payload_sha256_hex;                          // hex sha256 of body
-  std::string region;
-  std::string service;                                     // "s3"
-  std::string access_key;
-  std::string secret_key;
+    std::string method;                                     // "GET", "PUT", ...
+    std::string canonical_uri;                              // "/bucket/key"
+    std::vector<std::pair<std::string, std::string>> query; // raw pairs
+    std::string host;                                       // "127.0.0.1:19900"
+    std::string amz_date;                                   // "20240101T000000Z"
+    std::string payload_sha256_hex;                         // hex sha256 of body
+    std::string region;
+    std::string service; // "s3"
+    std::string access_key;
+    std::string secret_key;
 };
 
 // Returns the value for the Authorization header.
-std::string BuildAuthorization(const SigningInput &in);
+std::string BuildAuthorization(const SigningInput& in);
 
 // "20240101T000000Z" (amz date) and "20240101" (scope date) for a UTC time.
 struct AmzTimestamp {
-  std::string date_time;  // YYYYMMDDT HHMMSSZ (no space)
-  std::string date;       // YYYYMMDD
+    std::string date_time; // YYYYMMDDT HHMMSSZ (no space)
+    std::string date;      // YYYYMMDD
 };
 AmzTimestamp FormatAmzTime(std::time_t utc_seconds);
 
-}  // namespace dbplay::s3
+} // namespace dbplay::s3
 
-#endif  // DBPLAYGROUND_S3_SIGV4_H
+#endif // DBPLAYGROUND_S3_SIGV4_H

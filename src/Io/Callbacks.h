@@ -13,4 +13,4 @@ namespace dbplay {
 // by the closure itself.
 using EventCallback = std::function<void()>;
 
-}  // namespace dbplay
+} // namespace dbplay

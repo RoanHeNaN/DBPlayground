@@ -29,54 +29,54 @@ enum class CreateFileResult { Created, AlreadyExists, RetryableConflict };
 
 // A single file opened for random-access reads.
 class IInputFile {
- public:
-  virtual ~IInputFile() = default;
+public:
+    virtual ~IInputFile() = default;
 
-  virtual uint64_t Size() const = 0;
+    virtual uint64_t Size() const = 0;
 
-  // Read [offset, offset+len) into *out (out owns the bytes). Returns false if
-  // the range lies outside the file; throws std::runtime_error on an IO error.
-  virtual bool ReadAt(uint64_t offset, size_t len, std::string *out) const = 0;
+    // Read [offset, offset+len) into *out (out owns the bytes). Returns false if
+    // the range lies outside the file; throws std::runtime_error on an IO error.
+    virtual bool ReadAt(uint64_t offset, size_t len, std::string* out) const = 0;
 };
 
 // A single file opened for sequential writing (truncating what was there).
 class IOutputStream {
- public:
-  virtual ~IOutputStream() = default;
+public:
+    virtual ~IOutputStream() = default;
 
-  // Append `data` to the file. Throws std::runtime_error on an IO error.
-  virtual void Append(const Slice &data) = 0;
+    // Append `data` to the file. Throws std::runtime_error on an IO error.
+    virtual void Append(const Slice& data) = 0;
 
-  // Commit the written bytes so a subsequent OpenInput sees them. Idempotent.
-  virtual void Close() = 0;
+    // Commit the written bytes so a subsequent OpenInput sees them. Idempotent.
+    virtual void Close() = 0;
 };
 
 // The medium. `path` is an opaque name within this store's namespace.
 class IStorage {
- public:
-  virtual ~IStorage() = default;
+public:
+    virtual ~IStorage() = default;
 
-  // Open `path` for random reads; nullptr if it does not exist.
-  virtual std::unique_ptr<IInputFile> OpenInput(const std::string &path) = 0;
+    // Open `path` for random reads; nullptr if it does not exist.
+    virtual std::unique_ptr<IInputFile> OpenInput(const std::string& path) = 0;
 
-  // Open `path` for sequential writing, truncating any existing content.
-  virtual std::unique_ptr<IOutputStream> OpenOutput(const std::string &path) = 0;
+    // Open `path` for sequential writing, truncating any existing content.
+    virtual std::unique_ptr<IOutputStream> OpenOutput(const std::string& path) = 0;
 
-  // Atomically publish complete immutable bytes only when `path` is absent.
-  // Implementations must never expose a partially written file at `path`.
-  virtual CreateFileResult CreateIfAbsent(const std::string &path, const Slice &bytes) {
-    throw std::logic_error("IStorage: conditional create is not supported");
-  }
+    // Atomically publish complete immutable bytes only when `path` is absent.
+    // Implementations must never expose a partially written file at `path`.
+    virtual CreateFileResult CreateIfAbsent(const std::string& path, const Slice& bytes) {
+        throw std::logic_error("IStorage: conditional create is not supported");
+    }
 
-  virtual bool Exists(const std::string &path) const = 0;
+    virtual bool Exists(const std::string& path) const = 0;
 
-  // Every stored path that begins with `prefix` (unordered).
-  virtual std::vector<std::string> List(const std::string &prefix) const = 0;
+    // Every stored path that begins with `prefix` (unordered).
+    virtual std::vector<std::string> List(const std::string& prefix) const = 0;
 
-  // Remove `path` if present (no error if absent).
-  virtual void Delete(const std::string &path) = 0;
+    // Remove `path` if present (no error if absent).
+    virtual void Delete(const std::string& path) = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ISTORAGE_H
+#endif // DBPLAYGROUND_ISTORAGE_H

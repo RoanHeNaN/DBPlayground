@@ -16,14 +16,16 @@
 namespace dbplay {
 
 class NoCompression : public ICompression {
- public:
-  CompressionId id() const override { return CompressionId::None; }
-  void Compress(const Slice &in, std::string *out) const override { out->append(in.data(), in.size()); }
-  void Decompress(const Slice &in, size_t /*raw_size*/, std::string *out) const override {
-    out->append(in.data(), in.size());
-  }
+public:
+    CompressionId id() const override { return CompressionId::None; }
+    void Compress(const Slice& in, std::string* out) const override {
+        out->append(in.data(), in.size());
+    }
+    void Decompress(const Slice& in, size_t /*raw_size*/, std::string* out) const override {
+        out->append(in.data(), in.size());
+    }
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_NOCOMPRESSION_H
+#endif // DBPLAYGROUND_NOCOMPRESSION_H

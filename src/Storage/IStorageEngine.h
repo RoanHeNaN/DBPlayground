@@ -24,28 +24,28 @@
 namespace dbplay {
 
 class IStorageEngine {
- public:
-  virtual ~IStorageEngine() = default;
+public:
+    virtual ~IStorageEngine() = default;
 
-  // Insert `value` for `key` if the key is absent. Returns false if the key
-  // already exists (no overwrite).
-  virtual bool Insert(const Slice &key, const Slice &value) = 0;
+    // Insert `value` for `key` if the key is absent. Returns false if the key
+    // already exists (no overwrite).
+    virtual bool Insert(const Slice& key, const Slice& value) = 0;
 
-  // Look up `key`. On hit, writes the raw value bytes into *value and returns
-  // true; on miss returns false.
-  virtual bool Get(const Slice &key, std::string *value) = 0;
+    // Look up `key`. On hit, writes the raw value bytes into *value and returns
+    // true; on miss returns false.
+    virtual bool Get(const Slice& key, std::string* value) = 0;
 
-  // Remove `key`. Returns true if a key was removed.
-  virtual bool Remove(const Slice &key) = 0;
+    // Remove `key`. Returns true if a key was removed.
+    virtual bool Remove(const Slice& key) = 0;
 
-  // Persist any catalog state and flush cached pages to disk, so the database
-  // can be reopened. Call before dropping the engine.
-  virtual void Flush() = 0;
+    // Persist any catalog state and flush cached pages to disk, so the database
+    // can be reopened. Call before dropping the engine.
+    virtual void Flush() = 0;
 
-  // Ordered forward scan over the whole key space (ascending encoded-key order).
-  virtual std::unique_ptr<IKvCursor> NewCursor() = 0;
+    // Ordered forward scan over the whole key space (ascending encoded-key order).
+    virtual std::unique_ptr<IKvCursor> NewCursor() = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ISTORAGEENGINE_H
+#endif // DBPLAYGROUND_ISTORAGEENGINE_H

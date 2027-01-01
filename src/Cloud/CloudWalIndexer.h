@@ -18,27 +18,28 @@ namespace dbplay {
 // tail beyond CURRENT, including deferred writes, then atomically publishes
 // the new manifest and indexed/published watermarks.
 class CloudWalIndexer {
- public:
-  CloudWalIndexer(TableDescriptor table, std::shared_ptr<IStorage> files, std::shared_ptr<IMetadataStore> metadata,
-                  std::shared_ptr<IFileFormat> data_format, std::shared_ptr<IObjectKeyGenerator> keys,
-                  size_t max_publish_attempts = 4);
+public:
+    CloudWalIndexer(TableDescriptor table, std::shared_ptr<IStorage> files,
+                    std::shared_ptr<IMetadataStore> metadata,
+                    std::shared_ptr<IFileFormat> data_format,
+                    std::shared_ptr<IObjectKeyGenerator> keys, size_t max_publish_attempts = 4);
 
-  // Materialize up to one bounded pass of contiguous WAL files. The output is
-  // invisible until CURRENT CAS succeeds; a concurrent writer does not block.
-  CloudIndexResult Index();
+    // Materialize up to one bounded pass of contiguous WAL files. The output is
+    // invisible until CURRENT CAS succeeds; a concurrent writer does not block.
+    CloudIndexResult Index();
 
- private:
-  CloudIndexResult Result(CloudIndexCode code, const SequentialState &state) const;
+private:
+    CloudIndexResult Result(CloudIndexCode code, const SequentialState& state) const;
 
-  TableDescriptor table_;
-  std::shared_ptr<IStorage> files_;
-  std::shared_ptr<IMetadataStore> metadata_;
-  std::shared_ptr<IFileFormat> data_format_;
-  std::shared_ptr<IObjectKeyGenerator> keys_;
-  SequentialStateStore current_state_store_;
-  size_t max_publish_attempts_;
+    TableDescriptor table_;
+    std::shared_ptr<IStorage> files_;
+    std::shared_ptr<IMetadataStore> metadata_;
+    std::shared_ptr<IFileFormat> data_format_;
+    std::shared_ptr<IObjectKeyGenerator> keys_;
+    SequentialStateStore current_state_store_;
+    size_t max_publish_attempts_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_CLOUDWALINDEXER_H
+#endif // DBPLAYGROUND_CLOUDWALINDEXER_H

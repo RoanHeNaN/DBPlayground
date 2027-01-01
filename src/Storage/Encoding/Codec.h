@@ -25,50 +25,50 @@ namespace dbplay {
 
 // Persisted in a page header to name the encoding (level 1).
 enum class EncodingId : uint8_t {
-  Invalid = 0,
-  Plain = 1,  // raw values, no compression of the value stream itself
+    Invalid = 0,
+    Plain = 1, // raw values, no compression of the value stream itself
 };
 
 // Persisted in a page header to name the compression (level 2).
 enum class CompressionId : uint8_t {
-  Invalid = 0,
-  None = 1,  // identity
-  Zlib = 2,  // zlib/deflate (contrib zlib-ng, ZLIB_COMPAT)
+    Invalid = 0,
+    None = 1, // identity
+    Zlib = 2, // zlib/deflate (contrib zlib-ng, ZLIB_COMPAT)
 };
 
 // Level 1: typed values <-> encoded bytes. One codec instance handles all Types;
 // it dispatches on Column::type() internally.
 class ICodec {
- public:
-  virtual ~ICodec() = default;
-  virtual EncodingId id() const = 0;
+public:
+    virtual ~ICodec() = default;
+    virtual EncodingId id() const = 0;
 
-  // Append the encoding of every value in `col` to *out.
-  virtual void Encode(const Column &col, std::string *out) const = 0;
+    // Append the encoding of every value in `col` to *out.
+    virtual void Encode(const Column& col, std::string* out) const = 0;
 
-  // Decode `value_count` values from `bytes` and append them to *out (out must
-  // already carry the target Type; matches RowCodec::DecodeInto's convention).
-  virtual void Decode(const Slice &bytes, size_t value_count, Column *out) const = 0;
+    // Decode `value_count` values from `bytes` and append them to *out (out must
+    // already carry the target Type; matches RowCodec::DecodeInto's convention).
+    virtual void Decode(const Slice& bytes, size_t value_count, Column* out) const = 0;
 
-  // Bytes per value if this encoding lays values out fixed-width and directly
-  // addressable (value i at base + i*width), else 0. Combined with an
-  // uncompressed page, a non-zero width lets a reader fetch/decode only the
-  // requested rows instead of the whole page (the direct-offset fast path).
-  virtual size_t FixedWidth(Type t) const = 0;
+    // Bytes per value if this encoding lays values out fixed-width and directly
+    // addressable (value i at base + i*width), else 0. Combined with an
+    // uncompressed page, a non-zero width lets a reader fetch/decode only the
+    // requested rows instead of the whole page (the direct-offset fast path).
+    virtual size_t FixedWidth(Type t) const = 0;
 };
 
 // Level 2: encoded bytes <-> stored bytes. Byte-blind (does not know Types).
 class ICompression {
- public:
-  virtual ~ICompression() = default;
-  virtual CompressionId id() const = 0;
+public:
+    virtual ~ICompression() = default;
+    virtual CompressionId id() const = 0;
 
-  virtual void Compress(const Slice &in, std::string *out) const = 0;
-  // `raw_size` is the decompressed length (from the page header) so the codec
-  // can size the output up front.
-  virtual void Decompress(const Slice &in, size_t raw_size, std::string *out) const = 0;
+    virtual void Compress(const Slice& in, std::string* out) const = 0;
+    // `raw_size` is the decompressed length (from the page header) so the codec
+    // can size the output up front.
+    virtual void Decompress(const Slice& in, size_t raw_size, std::string* out) const = 0;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_CODEC_H
+#endif // DBPLAYGROUND_CODEC_H

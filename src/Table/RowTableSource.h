@@ -23,20 +23,20 @@
 namespace dbplay {
 
 class RowTableSource : public ITableSource {
- public:
-  // `engine` is borrowed (must outlive this source). Each KV value is a row
-  // blob laid out per `schema` (see RowCodec).
-  RowTableSource(Schema schema, IStorageEngine *engine, size_t batch_rows = 1024);
+public:
+    // `engine` is borrowed (must outlive this source). Each KV value is a row
+    // blob laid out per `schema` (see RowCodec).
+    RowTableSource(Schema schema, IStorageEngine* engine, size_t batch_rows = 1024);
 
-  const Schema &schema() const override { return codec_.schema(); }
-  std::unique_ptr<IBatchCursor> Scan(const std::vector<int> &projection) override;
+    const Schema& schema() const override { return codec_.schema(); }
+    std::unique_ptr<IBatchCursor> Scan(const std::vector<int>& projection) override;
 
- private:
-  IStorageEngine *engine_;
-  RowCodec codec_;
-  size_t batch_rows_;
+private:
+    IStorageEngine* engine_;
+    RowCodec codec_;
+    size_t batch_rows_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_ROWTABLESOURCE_H
+#endif // DBPLAYGROUND_ROWTABLESOURCE_H

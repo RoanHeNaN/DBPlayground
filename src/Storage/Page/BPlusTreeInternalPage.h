@@ -33,36 +33,43 @@ namespace dbplay {
  *  --------------------------------------------------------------------------
  */
 class BPlusTreeInternalPage : public BPlusTreePage {
- public:
-  using MappingType = std::pair<EncodedKey, page_id_t>;
+public:
+    using MappingType = std::pair<EncodedKey, page_id_t>;
 
-  // must call initialize method after "create" a new node
-  void Init(page_id_t page_id, page_id_t parent_id = INVALID_PAGE_ID, int max_size = INTERNAL_PAGE_SIZE);
+    // must call initialize method after "create" a new node
+    void Init(page_id_t page_id, page_id_t parent_id = INVALID_PAGE_ID,
+              int max_size = INTERNAL_PAGE_SIZE);
 
-  EncodedKey KeyAt(int index) const;
-  void SetKeyAt(int index, const EncodedKey &key);
-  int ValueIndex(const page_id_t &value) const;
-  page_id_t ValueAt(int index) const;
+    EncodedKey KeyAt(int index) const;
+    void SetKeyAt(int index, const EncodedKey& key);
+    int ValueIndex(const page_id_t& value) const;
+    page_id_t ValueAt(int index) const;
 
-  page_id_t Lookup(const EncodedKey &key) const;
-  void PopulateNewRoot(const page_id_t &old_value, const EncodedKey &new_key, const page_id_t &new_value);
-  int InsertNodeAfter(const page_id_t &old_value, const EncodedKey &new_key, const page_id_t &new_value);
-  void Remove(int index);
-  page_id_t RemoveAndReturnOnlyChild();
+    page_id_t Lookup(const EncodedKey& key) const;
+    void PopulateNewRoot(const page_id_t& old_value, const EncodedKey& new_key,
+                         const page_id_t& new_value);
+    int InsertNodeAfter(const page_id_t& old_value, const EncodedKey& new_key,
+                        const page_id_t& new_value);
+    void Remove(int index);
+    page_id_t RemoveAndReturnOnlyChild();
 
-  // Split and Merge utility methods
-  void MoveAllTo(BPlusTreeInternalPage *recipient, const EncodedKey &middle_key,
-                 std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  void MoveHalfTo(BPlusTreeInternalPage *recipient, std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  void MoveFirstToEndOf(BPlusTreeInternalPage *recipient, const EncodedKey &middle_key,
-                        std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  void MoveLastToFrontOf(BPlusTreeInternalPage *recipient, const EncodedKey &middle_key,
-                         std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    // Split and Merge utility methods
+    void MoveAllTo(BPlusTreeInternalPage* recipient, const EncodedKey& middle_key,
+                   std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    void MoveHalfTo(BPlusTreeInternalPage* recipient,
+                    std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    void MoveFirstToEndOf(BPlusTreeInternalPage* recipient, const EncodedKey& middle_key,
+                          std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    void MoveLastToFrontOf(BPlusTreeInternalPage* recipient, const EncodedKey& middle_key,
+                           std::shared_ptr<BufferPoolManager> buffer_pool_manager);
 
- private:
-  void CopyNFrom(MappingType *items, int size, std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  void CopyLastFrom(const MappingType &pair, std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  void CopyFirstFrom(const MappingType &pair, std::shared_ptr<BufferPoolManager> buffer_pool_manager);
-  MappingType array_[0];
+private:
+    void CopyNFrom(MappingType* items, int size,
+                   std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    void CopyLastFrom(const MappingType& pair,
+                      std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    void CopyFirstFrom(const MappingType& pair,
+                       std::shared_ptr<BufferPoolManager> buffer_pool_manager);
+    MappingType array_[0];
 };
-}  // namespace dbplay
+} // namespace dbplay

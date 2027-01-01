@@ -14,22 +14,22 @@ namespace dbplay {
 // Immutable per-query source: indexed data followed by required and optional
 // speculative WAL chunks captured in one TableSnapshot.
 class CloudTableSource : public ITableSource {
- public:
-  CloudTableSource(Schema schema, TableSnapshot snapshot, std::shared_ptr<IFileFormat> data_format,
-                   std::shared_ptr<IStorage> files);
+public:
+    CloudTableSource(Schema schema, TableSnapshot snapshot,
+                     std::shared_ptr<IFileFormat> data_format, std::shared_ptr<IStorage> files);
 
-  const Schema &schema() const override { return schema_; }
-  std::unique_ptr<IBatchCursor> Scan(const std::vector<int> &projection) override;
+    const Schema& schema() const override { return schema_; }
+    std::unique_ptr<IBatchCursor> Scan(const std::vector<int>& projection) override;
 
-  const TableSnapshot &snapshot() const { return snapshot_; }
+    const TableSnapshot& snapshot() const { return snapshot_; }
 
- private:
-  Schema schema_;
-  TableSnapshot snapshot_;
-  std::shared_ptr<IFileFormat> data_format_;
-  std::shared_ptr<IStorage> files_;
+private:
+    Schema schema_;
+    TableSnapshot snapshot_;
+    std::shared_ptr<IFileFormat> data_format_;
+    std::shared_ptr<IStorage> files_;
 };
 
-}  // namespace dbplay
+} // namespace dbplay
 
-#endif  // DBPLAYGROUND_CLOUDTABLESOURCE_H
+#endif // DBPLAYGROUND_CLOUDTABLESOURCE_H
