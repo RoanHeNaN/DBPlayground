@@ -6,7 +6,7 @@ DBPlayground 是一个 C++17 数据库内核实验项目，起步于 CMU 15-445�
 
 ## 快速开始
 
-在 macOS 或 Linux 上准备 Git、CMake 3.20+、支持 C++17 的编译器，以及 libcurl 和 OpenSSL 的开发库。默认构建包含 S3 客户端，即使只运行内存测试也需要这两个库。Boost、glog、GoogleTest 和 zlib-ng 通过 Git 子模块引入。
+在 macOS 或 Linux 上准备 Git、CMake 3.20+、支持 C++17 的编译器，以及 libcurl 和 OpenSSL 的开发库。默认构建包含 S3 客户端，即使只运行内存测试也需要这两个库。Boost、fmt、glog、GoogleTest 和 zlib-ng 通过 Git 子模块引入。
 
 ```bash
 git clone https://github.com/RoanHeNaN/DBPlayground.git

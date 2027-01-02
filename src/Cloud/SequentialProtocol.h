@@ -21,6 +21,8 @@ struct SequentialState {
     uint64_t indexed_seq = 0;
     uint64_t published_seq = 0;
     std::string manifest_key;
+
+    std::string DebugInfo() const;
 };
 
 struct SequentialManifest {
@@ -33,9 +35,13 @@ struct SequentialManifest {
         uint64_t first_seq = 0;
         uint64_t last_seq = 0;
         uint64_t row_count = 0;
+
+        std::string DebugInfo() const;
     };
     std::vector<DataFile> data_files;
     std::vector<std::string> batch_index_files;
+
+    std::string DebugInfo() const;
 };
 
 struct SequentialBatchEntry {
@@ -43,6 +49,8 @@ struct SequentialBatchEntry {
     uint64_t seq = 0;
     std::string operation_id;
     std::string payload_digest;
+
+    std::string DebugInfo() const;
 };
 
 struct SequentialWal {
@@ -56,11 +64,15 @@ struct SequentialWal {
     std::vector<std::string> batch_ids;
     std::vector<Chunk> chunks;
     std::string payload_digest;
+
+    std::string DebugInfo() const;
 };
 
 struct VersionedSequentialState {
     SequentialState state;
     MetadataVersion version;
+
+    std::string DebugInfo() const;
 };
 
 std::string SequentialWalKey(const TableDescriptor& table, uint64_t seq);

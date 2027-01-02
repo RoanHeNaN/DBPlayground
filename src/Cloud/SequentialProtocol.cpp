@@ -1,5 +1,6 @@
 #include "Cloud/SequentialProtocol.h"
 
+#include <fmt/format.h>
 #include <openssl/sha.h>
 #include <zlib.h>
 
@@ -138,7 +139,54 @@ std::string ReadAll(IInputFile& in) {
     return bytes;
 }
 
+std::string HexDigest(const std::string& digest) {
+    std::string hex;
+    hex.reserve(digest.size() * 2);
+    for (unsigned char byte : digest) fmt::format_to(std::back_inserter(hex), "{:02x}", byte);
+    return hex;
+}
+
 } // namespace
+
+std::string SequentialState::DebugInfo() const {
+    return fmt::format(
+            "SequentialState{{table_id={:?}, state_version={}, schema_version={}, "
+            "writer_epoch={}, indexed_seq={}, published_seq={}, manifest_key={:?}}}",
+            table_id, state_version, schema_version, writer_epoch, indexed_seq, published_seq,
+            manifest_key);
+}
+
+std::string VersionedSequentialState::DebugInfo() const {
+    return fmt::format("VersionedSequentialState{{state={}, version={:?}}}", state.DebugInfo(),
+                       version.opaque());
+}
+
+std::string SequentialManifest::DataFile::DebugInfo() const {
+    return fmt::format("DataFile{{path={:?}, first_seq={}, last_seq={}, row_count={}}}", path,
+                       first_seq, last_seq, row_count);
+}
+
+std::string SequentialManifest::DebugInfo() const {
+    return fmt::format(
+            "SequentialManifest{{table_id={:?}, covered_through_seq={}, schema_version={}, "
+            "column_count={}, data_file_count={}, batch_index_file_count={}}}",
+            table_id, covered_through_seq, schema_version, schema.size(), data_files.size(),
+            batch_index_files.size());
+}
+
+std::string SequentialBatchEntry::DebugInfo() const {
+    return fmt::format(
+            "SequentialBatchEntry{{batch_id={:?}, seq={}, operation_id={:?}, payload_digest={}}}",
+            batch_id, seq, operation_id, HexDigest(payload_digest));
+}
+
+std::string SequentialWal::DebugInfo() const {
+    return fmt::format(
+            "SequentialWal{{kind={}, table_id={:?}, seq={}, writer_epoch={}, schema_version={}, "
+            "operation_id={:?}, batch_count={}, chunk_count={}, payload_digest={}}}",
+            kind == Kind::Append ? "Append" : "Fence", table_id, seq, writer_epoch, schema_version,
+            operation_id, batch_ids.size(), chunks.size(), HexDigest(payload_digest));
+}
 
 std::string SequentialWalKey(const TableDescriptor& table, uint64_t seq) {
     if (seq == 0) throw std::invalid_argument("sequential: WAL seq is zero");

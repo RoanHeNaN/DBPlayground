@@ -103,6 +103,7 @@ CloudImportResult CloudTableWriter::Import(const CloudImportBatch& batch) {
         current_state_.reset();
         return Result(CloudImportCode::Fenced);
     }
+    VLOG(1) << "Import: " << latest->DebugInfo();
     current_state_ = *latest;
 
     SequentialWal requested;

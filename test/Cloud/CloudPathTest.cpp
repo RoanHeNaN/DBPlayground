@@ -164,6 +164,39 @@ private:
 
 } // namespace
 
+TEST(CloudPathTest, DebugInfoIncludesStateAndEscapesMetadata) {
+    VersionedSequentialState current {{"table", 7, 2, 4, 10, 12, "manifest"},
+                                      MetadataVersion("v\n7")};
+    EXPECT_EQ(
+            current.DebugInfo(),
+            R"(VersionedSequentialState{state=SequentialState{table_id="table", state_version=7, schema_version=2, writer_epoch=4, indexed_seq=10, published_seq=12, manifest_key="manifest"}, version="v\n7"})");
+}
+
+TEST(CloudPathTest, DebugInfoSummarizesManifestAndWalWithoutRowData) {
+    SequentialManifest manifest;
+    manifest.schema = TestSchema();
+    manifest.data_files.push_back({"file", 1, 3, 42});
+    manifest.batch_index_files.push_back("index");
+    EXPECT_NE(manifest.DebugInfo().find(
+                      "column_count=2, data_file_count=1, batch_index_file_count=1"),
+              std::string::npos);
+    EXPECT_EQ(manifest.data_files.front().DebugInfo(),
+              R"(DataFile{path="file", first_seq=1, last_seq=3, row_count=42})");
+
+    SequentialBatchEntry entry {"batch", 1, "op", std::string("\x00\xff", 2)};
+    EXPECT_NE(entry.DebugInfo().find("payload_digest=00ff"), std::string::npos);
+    SequentialWal wal;
+    wal.batch_ids.push_back(entry.batch_id);
+    wal.chunks.push_back(MakeChunk(1, 1));
+    wal.payload_digest = entry.payload_digest;
+    const auto info = wal.DebugInfo();
+    EXPECT_NE(info.find("kind=Append"), std::string::npos);
+    EXPECT_NE(info.find("batch_count=1, chunk_count=1, payload_digest=00ff"), std::string::npos);
+    EXPECT_EQ(info.find("event-1"), std::string::npos);
+    EXPECT_NE((SequentialWal {SequentialWal::Kind::Fence}).DebugInfo().find("kind=Fence"),
+              std::string::npos);
+}
+
 TEST(CloudPathTest, ImportIsImmediatelyVisibleWithoutListAndSnapshotsAreImmutable) {
     TableDescriptor descriptor;
     descriptor.table_id = "tenant-a/events";
