@@ -167,9 +167,14 @@ private:
 TEST(CloudPathTest, DebugInfoIncludesStateAndEscapesMetadata) {
     VersionedSequentialState current {{"table", 7, 2, 4, 10, 12, "manifest"},
                                       MetadataVersion("v\n7")};
-    EXPECT_EQ(
-            current.DebugInfo(),
-            R"(VersionedSequentialState{state=SequentialState{table_id="table", state_version=7, schema_version=2, writer_epoch=4, indexed_seq=10, published_seq=12, manifest_key="manifest"}, version="v\n7"})");
+    EXPECT_EQ(current.DebugInfo(), R"(VersionedSequentialState {
+    state=SequentialState{
+        table_id="table", state_version=7, schema_version=2,
+        writer_epoch=4, indexed_seq=10, published_seq=12,
+        manifest_key="manifest"
+    },
+    version="v\n7"
+})");
 }
 
 TEST(CloudPathTest, DebugInfoSummarizesManifestAndWalWithoutRowData) {

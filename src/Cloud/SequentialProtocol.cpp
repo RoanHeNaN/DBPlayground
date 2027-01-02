@@ -146,19 +146,30 @@ std::string HexDigest(const std::string& digest) {
     return hex;
 }
 
+std::string FormatState(const SequentialState& state, const char* indent) {
+    return fmt::format(
+            "SequentialState{{\n"
+            "{0}    table_id={1:?}, state_version={2}, schema_version={3},\n"
+            "{0}    writer_epoch={4}, indexed_seq={5}, published_seq={6},\n"
+            "{0}    manifest_key={7:?}\n"
+            "{0}}}",
+            indent, state.table_id, state.state_version, state.schema_version, state.writer_epoch,
+            state.indexed_seq, state.published_seq, state.manifest_key);
+}
+
 } // namespace
 
 std::string SequentialState::DebugInfo() const {
-    return fmt::format(
-            "SequentialState{{table_id={:?}, state_version={}, schema_version={}, "
-            "writer_epoch={}, indexed_seq={}, published_seq={}, manifest_key={:?}}}",
-            table_id, state_version, schema_version, writer_epoch, indexed_seq, published_seq,
-            manifest_key);
+    return FormatState(*this, "");
 }
 
 std::string VersionedSequentialState::DebugInfo() const {
-    return fmt::format("VersionedSequentialState{{state={}, version={:?}}}", state.DebugInfo(),
-                       version.opaque());
+    return fmt::format(
+            "VersionedSequentialState {{\n"
+            "    state={},\n"
+            "    version={:?}\n"
+            "}}",
+            FormatState(state, "    "), version.opaque());
 }
 
 std::string SequentialManifest::DataFile::DebugInfo() const {
